@@ -1,0 +1,46 @@
+<aside>
+  <a class="brand" routerLink="/"><b aria-hidden="true">▣</b> Portfolio<span>OS</span></a>
+  <div class="rail-label">{{ workspace.t().menu }}</div>
+  <nav [attr.aria-label]="workspace.t().menu">
+    @for (page of pages; track page.key) {
+      @if (page.key === 'home' || workspace.signedIn()) {
+        <a
+          [routerLink]="page.path"
+          routerLinkActive="active"
+          ariaCurrentWhenActive="page"
+          [routerLinkActiveOptions]="{ exact: true }"
+        >
+          <span aria-hidden="true">{{ page.icon }}</span>
+          {{ workspace.t()[page.key] }}
+        </a>
+      }
+    }
+  </nav>
+  <div class="rail-bottom">
+    <i></i>{{ workspace.signedIn() ? workspace.t().online : workspace.t().guest }}
+  </div>
+</aside>
+<div class="work">
+  <header class="d-flex align-items-center justify-content-between">
+    <span class="path"><strong>~/</strong> {{ workspace.t().archive }}</span>
+    <div class="languages" role="group" [attr.aria-label]="workspace.t().language">
+      @for (language of langs; track language) {
+        <button
+          [attr.aria-pressed]="workspace.language() === language"
+          (click)="workspace.choose(language)"
+        >
+          {{ language.toUpperCase() }}
+        </button>
+      }
+    </div>
+  </header>
+  <main tabindex="-1"><router-outlet /></main>
+  <footer>
+    <span><i></i> {{ workspace.signedIn() ? workspace.t().online : workspace.t().guest }}</span>
+    @if (workspace.signedIn()) {
+      <button (click)="workspace.logout()">{{ workspace.t().logout }}</button>
+    } @else {
+      <span>PORTFOLIO_OS</span>
+    }
+  </footer>
+</div>

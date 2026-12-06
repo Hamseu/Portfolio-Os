@@ -1,0 +1,134 @@
+@import 'bootstrap/dist/css/bootstrap-grid.min.css';
+:root {
+  color-scheme: dark;
+  --bg: #0a100e;
+  --panel: #111a16;
+  --line: #2b3931;
+  --ink: #edf3ed;
+  --quiet: #adbbb1;
+  --mint: #aaf8ad;
+  --mono: Consolas, 'Courier New', monospace;
+  --space: clamp(20px, 4.4vw, 68px);
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font:
+    16px/1.55 'Segoe UI',
+    Arial,
+    sans-serif;
+}
+button,
+input {
+  font: inherit;
+}
+button,
+a {
+  touch-action: manipulation;
+}
+button {
+  cursor: pointer;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+button {
+  color: inherit;
+  background: none;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+}
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+  outline: 3px solid var(--mint);
+  outline-offset: 4px;
+}
+i {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--mint);
+  margin-right: 9px;
+}
+.eyebrow,
+.rail-label,
+footer,
+.path,
+.languages,
+.rail-bottom {
+  font: 12px/1.5 var(--mono);
+}
+.eyebrow,
+.rail-label {
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+.eyebrow {
+  color: var(--mint);
+  display: flex;
+  gap: 11px;
+  align-items: center;
+}
+.prompt {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 24px;
+  background: #203326;
+  border: 1px solid #385940;
+  border-radius: 4px;
+  letter-spacing: 0;
+}
+h1 {
+  font-size: clamp(36px, 4.8vw, 76px);
+  line-height: 1.06;
+  letter-spacing: -0.055em;
+  margin: 18px 0 14px;
+  max-width: 22ch;
+  font-weight: 620;
+}
+h2 {
+  font-size: clamp(23px, 2vw, 30px);
+  letter-spacing: -0.035em;
+  line-height: 1.2;
+  margin: 0 0 22px;
+}
+.primary {
+  background: var(--mint);
+  color: #102314;
+  font-weight: 700;
+  padding: 12px 18px;
+  border: 0;
+}
+.primary:hover {
+  background: #c3ffc5;
+}
+.primary:disabled {
+  opacity: 0.7;
+}
+app-login,
+app-root main > router-outlet + * {
+  display: block;
+  animation: appear 0.18s ease-out;
+}
+@keyframes appear {
+  from {
+    opacity: 0.5;
+    transform: translateY(4px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

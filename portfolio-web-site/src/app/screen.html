@@ -1,0 +1,26 @@
+@if (!workspace.signedIn()) {
+  <app-login />
+} @else {
+  <div class="eyebrow"><span class="prompt">&gt;_</span> {{ workspace.t().archive }}</div>
+  @if (failed() || photoFailed()) {
+    <p role="alert">{{ workspace.t().unavailable }}</p>
+    <button class="primary" (click)="retry()">{{ workspace.t().retry }}</button>
+  } @else if (page(); as content) {
+    <h1>{{ content.title }}</h1>
+    <div class="portfolio-grid">
+      <div>
+        @for (section of content.sections; track section.heading) {
+          <article>
+            <h2>{{ section.heading }}</h2>
+            <p>{{ section.text }}</p>
+          </article>
+        }
+      </div>
+      @if (photo()) {
+        <figure><img [src]="photo()" [alt]="content.alt" /></figure>
+      }
+    </div>
+  } @else {
+    <p role="status">{{ workspace.t().loading }}</p>
+  }
+}

@@ -1,0 +1,51 @@
+<div class="eyebrow"><span class="prompt">&gt;_</span> {{ workspace.t().gate }}</div>
+<h1>{{ workspace.t().welcome }}</h1>
+<p class="lead-copy">{{ workspace.t().intro }}</p>
+<div class="terminal">
+  <section class="entry">
+    <h2>{{ workspace.t().login }}</h2>
+    <form novalidate (submit)="submit($event, name.value, password)">
+      <label for="username">{{ workspace.t().name }}</label
+      ><input
+        class="form-control"
+        id="username"
+        #name
+        required
+        maxlength="100"
+        autocomplete="username"
+      />
+      <label for="password">{{ workspace.t().password }}</label
+      ><input
+        class="form-control"
+        id="password"
+        type="password"
+        #password
+        required
+        maxlength="256"
+        autocomplete="current-password"
+      />
+      <button class="primary" [disabled]="waiting()">
+        {{ waiting() ? workspace.t().busy : workspace.t().enter }} <span aria-hidden="true">→</span>
+      </button>
+      @if (error(); as key) {
+        <p role="alert">{{ workspace.t()[key] }}</p>
+      }
+      @if (workspace.notice(); as msg) {
+        <p role="status">{{ workspace.t()[msg] }}</p>
+      }
+    </form>
+  </section>
+  <section class="display" aria-hidden="true">
+    <div class="cross tl">+</div>
+    <div class="cross br">+</div>
+    <div class="machine">
+      <div class="monitor">
+        <div class="glass"><span>&gt;_</span></div>
+        <div class="vents">▰ ▰ ▰</div>
+      </div>
+      <div class="stand"></div>
+      <div class="foot"></div>
+    </div>
+    <span class="display-label"><i></i> {{ workspace.t().offline }}</span>
+  </section>
+</div>

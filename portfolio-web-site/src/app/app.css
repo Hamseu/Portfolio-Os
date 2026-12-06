@@ -1,0 +1,159 @@
+:host {
+  display: grid;
+  grid-template-columns: clamp(172px, 17vw, 252px) minmax(0, 1fr);
+  min-height: 100dvh;
+}
+aside {
+  background: #0f1713;
+  border-right: 1px solid var(--line);
+  padding: 25px 16px;
+  display: flex;
+  flex-direction: column;
+}
+.brand {
+  font-size: 22px;
+  font-weight: 680;
+  letter-spacing: -0.06em;
+  display: flex;
+  align-items: center;
+  padding-left: 6px;
+}
+.brand b {
+  display: grid;
+  place-items: center;
+  color: #15261b;
+  background: var(--mint);
+  border-radius: 6px;
+  width: 32px;
+  height: 32px;
+  margin-right: 11px;
+  font: 26px var(--mono);
+}
+.brand span {
+  color: var(--mint);
+}
+.rail-label {
+  margin: 65px 14px 12px;
+  color: var(--quiet);
+}
+nav {
+  display: grid;
+  gap: 5px;
+}
+nav a {
+  padding: 10px 12px;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  font-size: 15px;
+}
+nav span {
+  display: inline-block;
+  width: 29px;
+  font-size: 20px;
+}
+nav a.active {
+  background: #203626;
+  color: #bcf3c0;
+  border-color: #38563e;
+}
+.rail-bottom {
+  color: var(--quiet);
+  margin: auto 8px 0;
+  padding-top: 20px;
+}
+.work {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+header,
+footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 16px var(--space);
+  color: var(--quiet);
+}
+header {
+  border-bottom: 1px solid var(--line);
+  min-height: 78px;
+}
+.path strong {
+  color: var(--mint);
+}
+.languages {
+  display: flex;
+  border: 1px solid var(--line);
+  padding: 3px;
+  border-radius: 6px;
+}
+.languages button {
+  border: 0;
+  padding: 5px 10px;
+  color: var(--quiet);
+}
+.languages [aria-pressed='true'] {
+  color: #c4f7ca;
+  background: #283b2d;
+}
+main {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: clamp(34px, 6vh, 86px) var(--space);
+  flex: 1;
+}
+main:focus {
+  outline: none;
+}
+footer {
+  border-top: 1px solid var(--line);
+  font-size: 11px;
+}
+footer button {
+  padding: 5px 10px;
+}
+@media (max-width: 650px) {
+  :host {
+    display: block;
+  }
+  aside {
+    padding: 10px 18px;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .brand {
+    font-size: 18px;
+  }
+  .brand b {
+    width: 25px;
+    height: 25px;
+    font-size: 20px;
+  }
+  .rail-label,
+  .rail-bottom {
+    display: none;
+  }
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px;
+    margin-top: 8px;
+  }
+  nav a {
+    padding: 5px 8px;
+    font-size: 13px;
+  }
+  nav span {
+    width: 21px;
+    font-size: 15px;
+  }
+  header {
+    min-height: 0;
+    padding-block: 10px;
+  }
+  .work {
+    min-height: calc(100dvh - 86px);
+  }
+}

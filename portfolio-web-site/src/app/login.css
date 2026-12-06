@@ -1,0 +1,147 @@
+.display-label {
+  font: 12px/1.5 var(--mono);
+}
+.display-label {
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+.lead-copy {
+  color: var(--quiet);
+  max-width: 60ch;
+  margin: 0;
+}
+.terminal {
+  margin-top: 36px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.terminal {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.entry,
+.display {
+  padding: clamp(22px, 3vw, 48px);
+}
+label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  margin: 15px 0 7px;
+}
+input.form-control {
+  display: block;
+  width: 100%;
+  padding: 11px 13px;
+  border-radius: 5px;
+  border: 1px solid #627568;
+  background: #0b120e;
+  color: var(--ink);
+}
+.entry .primary {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  margin-top: 24px;
+}
+.entry [role='alert'] {
+  color: #ffccae;
+}
+.display {
+  position: relative;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 32px;
+  background-color: #122119;
+  background-image: radial-gradient(#39513e 1px, transparent 1px);
+  background-size: 11px 11px;
+  border-left: 1px solid var(--line);
+}
+.cross {
+  position: absolute;
+  color: #85a78a;
+  font: 18px var(--mono);
+}
+.tl {
+  top: 13px;
+  left: 16px;
+}
+.br {
+  bottom: 13px;
+  right: 16px;
+}
+.display-label {
+  background: #122119;
+  color: #c6eacb;
+  font-size: 10px;
+  text-align: center;
+}
+.machine {
+  width: 164px;
+  filter: drop-shadow(8px 10px 0 #0b140f);
+  transform: rotate(-4deg);
+}
+.monitor {
+  background: #80ae89;
+  border: 3px solid #a8d6aa;
+  border-radius: 11px 11px 15px 15px;
+  padding: 12px 11px 2px;
+  box-shadow:
+    inset -7px -5px #547d5f,
+    5px 2px #35503d;
+}
+.glass {
+  display: grid;
+  place-items: center;
+  height: 90px;
+  border: 6px solid #304d39;
+  border-radius: 12px;
+  background: repeating-linear-gradient(0deg, #1b3927 0 2px, #183222 2px 4px);
+  box-shadow: inset 0 0 17px #102219;
+}
+.glass span {
+  color: #b2f5b7;
+  font: bold 40px var(--mono);
+  text-shadow: 0 0 8px #76b081;
+}
+.vents {
+  color: #30513b;
+  font: 12px var(--mono);
+  padding: 3px 2px 6px;
+}
+.stand,
+.foot {
+  margin: auto;
+  background: #759f7d;
+  border: 2px solid #94be99;
+  box-shadow: inset -6px -4px #4b7456;
+}
+.stand {
+  width: 48px;
+  height: 19px;
+}
+.foot {
+  width: 99px;
+  height: 12px;
+  border-radius: 5px;
+}
+@media (max-width: 760px) {
+  .terminal {
+    grid-template-columns: 1fr;
+  }
+  .display {
+    min-height: 210px;
+    border-left: 0;
+    border-top: 1px solid var(--line);
+    gap: 18px;
+  }
+  .machine {
+    width: 135px;
+  }
+  .glass {
+    height: 72px;
+  }
+}

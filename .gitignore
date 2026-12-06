@@ -1,0 +1,5 @@
+/Software Design/
+/portfolio-web-site/PHPPlace/private/*
+!/portfolio-web-site/PHPPlace/private/config.example.php
+!/portfolio-web-site/PHPPlace/private/provision.php
+!/portfolio-web-site/PHPPlace/private/schema.sql
